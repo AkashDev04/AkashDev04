@@ -114,6 +114,6 @@ I enjoy building full-stack web applications, exploring AI/ML, and solving real-
 
 <div align="center">
 
-### 💡 Keep Learning. Keep Building. Keep Growing. 🚀
+
 
 </div>
