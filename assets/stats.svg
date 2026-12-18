@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img">
+  <title>Public GitHub activity — awaiting initial refresh</title>
+  <rect x="1" y="1" width="493" height="193" rx="12" fill="#101827" stroke="#34435f"/>
+  <rect x="24" y="26" width="4" height="21" rx="2" fill="#65e6df"/>
+  <text x="38" y="43" fill="#65e6df" font-size="19" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Public GitHub activity</text>
+  <path d="M24 65H471" stroke="#34435f"/>
+  <text x="24" y="105" fill="#e4ebfb" font-size="17" font-weight="600" font-family="Segoe UI,Arial,sans-serif">Activity statistics</text>
+  <text x="24" y="133" fill="#b9c6dd" font-size="13" font-family="Segoe UI,Arial,sans-serif">Awaiting the first GitHub Actions run.</text>
+  <text x="24" y="154" fill="#b9c6dd" font-size="13" font-family="Segoe UI,Arial,sans-serif">No metrics shown until GitHub supplies them.</text>
+</svg>
