@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - '.github/workflows/profile-stats.yml'
+      - 'scripts/refresh_stats.py'
 
 permissions:
   contents: write
@@ -23,46 +24,15 @@ jobs:
       - name: Check out profile repository
         uses: actions/checkout@v4
 
-      - name: Generate public activity card
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&custom_title=GitHub%20Activity&bg_color=101827&title_color=65E6DF&text_color=E4EBFB&icon_color=A5A9FF&border_color=34435F&border_radius=12&card_width=495
-          path: assets/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Test statistics generator
+        run: python3 -m unittest discover -s tests -v
 
-      - name: Generate public language card
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&custom_title=Repository%20Languages&bg_color=101827&title_color=65E6DF&text_color=E4EBFB&border_color=34435F&border_radius=12&card_width=495
-          path: assets/languages.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate cards from the official GitHub REST API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/refresh_stats.py
 
-      - name: Check cards before publishing
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
-
-          for card in ("stats", "languages"):
-              path = Path(f"assets/{card}.svg")
-              root = ET.parse(path).getroot()
-              if root.tag != "{http://www.w3.org/2000/svg}svg":
-                  raise SystemExit(f"{path}: not an SVG")
-              visible = " ".join(root.itertext()).lower()
-              error_markers = (
-                  "something went wrong", "could not fetch",
-                  "could not resolve", "rate limit", "bad credentials",
-                  "awaiting the first github actions run",
-              )
-              if any(marker in visible for marker in error_markers):
-                  raise SystemExit(f"{path}: card not ready; preserving existing cards")
-              print(f"Validated {path}")
-          PY
-
-      - name: Save updated cards
+      - name: Commit valid, changed cards
         shell: bash
         run: |
           git config user.name "github-actions[bot]"

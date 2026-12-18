@@ -1,69 +1,67 @@
-# Install the GitHub profile
+# GitHub profile v2 — setup
 
-## What's included
+**Account:** AkashDev04  
+**LeetCode:** AkashLeet04  
+**LinkedIn:** akashkurbeti  
+**Portfolio:** https://akashkurbeti.vercel.app/
 
-- `README.md`: the new public profile content.
-- `assets/header.svg`: original local header artwork.
-- `assets/stats.svg` and `assets/languages.svg`: placeholders, replaced on the first successful workflow run.
-- `.github/workflows/profile-stats.yml`: a daily GitHub Actions job that creates the two real cards and commits them.
+## Upgrade the previous version
 
-## Installation (PowerShell, Windows)
+Open the local clone of the profile repository — the repository with the same name as your current GitHub account. It must be public for the profile README to appear. Check that you're not in a project repository.
 
-Your public GitHub profile README repository must have **exactly the same name as your current username**. This package uses the username you supplied, `Akashkurbeti`. If you've renamed your account, update the GitHub links inside the README and use your actual username for the repository and clone command. The workflow automatically detects the repository owner.
+```powershell
+git remote -v
+git status
+```
 
-1. Ensure the profile repository exists and is public: https://github.com/Akashkurbeti/Akashkurbeti
-2. Extract the package. Clone your **profile** repo (not RoadSight, Vaani AI, or another project):
+The remote should point to `https://github.com/AkashDev04/AkashDev04.git` (or its SSH equivalent). If you renamed the account and the local remote still uses your old username, update it:
 
-   ```powershell
-   cd D:\Projects
-   git clone https://github.com/Akashkurbeti/Akashkurbeti.git GitHubProfile
-   cd GitHubProfile
-   ```
+```powershell
+git remote set-url origin https://github.com/AkashDev04/AkashDev04.git
+git pull
+```
 
-   If you already have it locally, use your existing clone and start with `git pull`.
-3. Copy `README.md`, the `assets` directory, and the `.github` directory into the repository root. Merge directories with your existing directories (do not delete other workflows or assets). Ensure the hidden `.github/workflows/profile-stats.yml` file was copied.
-4. Review and publish only the new profile files:
+Extract this ZIP to a temporary directory, then copy all its files and folders into the local profile repository root, **overwriting the earlier version** of the README and the workflow. Merge directories; do not delete unrelated files. In particular, copy the hidden `.github` folder, the new `scripts` and `tests` folders, and the updated `assets` folder.
 
-   ```powershell
-   git status
-   git add README.md assets/header.svg assets/stats.svg assets/languages.svg .github/workflows/profile-stats.yml
-   git diff --cached --stat
-   git commit -m "feat: redesign developer profile and automate stats"
-   git push
-   ```
+Publish:
 
-## Activate and verify the statistics
+```powershell
+git add README.md SETUP.md assets .github/workflows/profile-stats.yml scripts/refresh_stats.py tests/test_refresh_stats.py
+git diff --cached --stat
+git commit -m "fix: generate profile cards from GitHub API"
+git push
+```
 
-The first workflow run should start when the new workflow is pushed. If it does not:
+Visit the profile repo's **Actions** tab. The workflow named **Refresh profile statistics** should automatically start when you push its updated source. If it doesn't, select it → **Run workflow** → default branch → **Run workflow**.
 
-1. Open the profile repository on GitHub and choose **Actions**.
-2. If prompted, enable workflows.
-3. Select **Refresh profile statistics** → **Run workflow** → choose the default branch → **Run workflow**.
-4. Wait for all steps to pass. Allow GitHub's image cache a little time to update.
-5. View the GitHub profile and confirm both images display. A daily scheduled run updates them; you can also run the workflow manually.
+No PAT, Vercel instance, or new repository is required.
 
-The job requests `contents: write` only to commit the generated files. No personal access token (PAT), API key, Vercel deployment or private repository access is needed. GitHub policies may restrict write access; if pushing fails, inspect the error and the repository's Settings → Actions → General. Do not give the workflow broader permissions than necessary.
+## How the cards work
 
-If a card-generation step fails or an error card is detected, the job stops before committing, leaving the previous valid files available. The starting assets are intentionally marked as awaiting the first run; they do not contain invented statistics.
+The workflow now uses a self-contained Python script instead of the old third-party stats action. It queries GitHub's documented public REST user and repository endpoints, paginates repository results, excludes private repositories and filters original projects (non-fork public repositories, excluding the account's profile README repository).
 
-A scheduled workflow runs on the default branch. GitHub may automatically disable schedules in public repositories after inactivity; re-enable the workflow or run it manually if needed.
+- GitHub overview: public repositories (including forks and the profile repository), original projects, stars and forks of those projects, followers, and original projects pushed within the past 90 days.
+- Repository languages: share of original projects that report each primary language. Repositories with no primary language are excluded from this chart. It is not a byte count or a skill rating.
+- Profile views: a separate third-party Komarev badge. It counts approximate profile hits rather than unique visitors; a username change may start a new count, and caching or service interruptions can affect it.
 
-## Personalize before publishing
+The first successful run replaces the two waiting cards. Later runs update the cards only when their contents change. An unsuccessful API fetch stops the job without committing any new cards. The workflow's default GitHub token is only used for GitHub API calls and committing the SVGs. It never publishes private repositories, private code or secrets.
 
-- If your username or LinkedIn URL has changed, update the links.
-- Add your verified portfolio URL beside LinkedIn and Email in the header.
-- The project links filter your public repositories by name. If a project is private, the filter won't reveal its contents. Consider using a public sanitized project showcase or demo link instead, if you choose to disclose it.
-- Confirm descriptions match the current project versions. Remove any technology or feature you cannot explain confidently in an interview.
-- On your profile, pin the most relevant public projects.
+If GitHub reports a write permission error on the commit step, inspect your repository's Settings → Actions → General and verify the workflow can request contents write. If a network/API error occurs, the revised script exposes its HTTP status instead of silently accepting an error image. Re-run when GitHub is available.
 
-## Why this setup
+The native GitHub contribution calendar remains the source for contribution history. This script does not claim to measure commit totals or streaks.
 
-The shared GitHub Readme Stats endpoint can encounter outages and rate limiting. The upstream project documents GitHub Actions as a way to generate static SVGs; this approach stores the most recent successful cards in your own repository instead of requesting stats from a shared Vercel endpoint whenever someone visits your profile.
+## Optional developer verification
 
-These cards show public stats only. Private activity, code, repository details, and secrets are not exposed through a private token. GitHub's native contribution calendar is still available on the profile and is a better place for contribution history. Language statistics describe repository contents, not proficiency.
+From the profile repository root (Python 3.10+):
 
-References:
-- https://github.com/anuraghazra/github-readme-stats#deploy-on-your-own
-- https://github.com/readme-tools/github-readme-stats-action
-- https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
-- https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Run real public statistics locally only where api.github.com is accessible:
+
+```powershell
+python scripts/refresh_stats.py --username AkashDev04
+```
+
+Sources: https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user and https://github.com/antonkomarev/github-profile-views-counter
