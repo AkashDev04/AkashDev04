@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="415" height="247" viewBox="0 0 520 310" role="img" aria-labelledby="title desc">
 <title id="title">Repository languages</title>
-<desc id="desc">Awaiting the first successful statistics refresh.</desc>
+<desc id="desc">JavaScript: 4 repositories; TypeScript: 4 repositories; HTML: 3 repositories; Java: 2 repositories; Python: 2 repositories</desc>
 <defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafaf8"/><stop offset="1" stop-color="#fafaf8"/></linearGradient></defs>
 <rect x="1" y="1" width="518" height="308" rx="17" fill="url(#panel)" stroke="#d5dad5"/>
 <rect x="24" y="25" width="4" height="24" rx="2" fill="#21654f"/>
@@ -8,8 +8,26 @@
 <text x="38" y="44" font-size="21" fill="#202d27" text-anchor="start" font-weight="700">Repository languages</text>
 <text x="24" y="67" font-size="12" fill="#48594f" text-anchor="start">Primary language by public project count</text>
 <path d="M24 80H496" stroke="#d5dad5"/>
-<text x="24" y="140" font-size="18" fill="#21654f" text-anchor="start" font-weight="700">Awaiting first successful refresh</text>
-<text x="24" y="168" font-size="14" fill="#48594f" text-anchor="start">GitHub Actions will generate real public data.</text>
-<text x="24" y="298" font-size="12" fill="#48594f" text-anchor="start">Public GitHub data</text>
+<text x="24" y="103" font-size="13" fill="#202d27" text-anchor="start" font-weight="700">JavaScript</text>
+<text x="496" y="103" font-size="12" fill="#40564b" text-anchor="end">4  •  27%</text>
+<rect x="24" y="109" width="472" height="5" rx="2.5" fill="#e0e5df"/>
+<rect x="24" y="109" width="125.87" height="5" rx="2.5" fill="#21654f"/>
+<text x="24" y="134" font-size="13" fill="#202d27" text-anchor="start" font-weight="700">TypeScript</text>
+<text x="496" y="134" font-size="12" fill="#40564b" text-anchor="end">4  •  27%</text>
+<rect x="24" y="140" width="472" height="5" rx="2.5" fill="#e0e5df"/>
+<rect x="24" y="140" width="125.87" height="5" rx="2.5" fill="#466da0"/>
+<text x="24" y="165" font-size="13" fill="#202d27" text-anchor="start" font-weight="700">HTML</text>
+<text x="496" y="165" font-size="12" fill="#40564b" text-anchor="end">3  •  20%</text>
+<rect x="24" y="171" width="472" height="5" rx="2.5" fill="#e0e5df"/>
+<rect x="24" y="171" width="94.40" height="5" rx="2.5" fill="#b77c35"/>
+<text x="24" y="196" font-size="13" fill="#202d27" text-anchor="start" font-weight="700">Java</text>
+<text x="496" y="196" font-size="12" fill="#40564b" text-anchor="end">2  •  13%</text>
+<rect x="24" y="202" width="472" height="5" rx="2.5" fill="#e0e5df"/>
+<rect x="24" y="202" width="62.93" height="5" rx="2.5" fill="#75628e"/>
+<text x="24" y="227" font-size="13" fill="#202d27" text-anchor="start" font-weight="700">Python</text>
+<text x="496" y="227" font-size="12" fill="#40564b" text-anchor="end">2  •  13%</text>
+<rect x="24" y="233" width="472" height="5" rx="2.5" fill="#e0e5df"/>
+<rect x="24" y="233" width="62.93" height="5" rx="2.5" fill="#b95445"/>
+<text x="24" y="298" font-size="12" fill="#48594f" text-anchor="start">Each project with a detected language counts once.</text>
 </g>
 </svg>
