@@ -7,7 +7,7 @@
 
 ## Upgrade the previous version
 
-V3 uses GitHub typography, Shields.io contact badges and Skill Icons. The view counter is at the bottom. Old header and link SVGs are unused and can stay in place. If you have live stats already, keep your two existing card files until the next refresh.
+The profile uses a local SVG banner, contact buttons and project icons alongside GitHub headings and Skill Icons. The view counter is at the bottom.
 
 Open the local clone of the profile repository — the repository with the same name as your current GitHub account. It must be public for the profile README to appear. Check that you're not in a project repository.
 
@@ -28,7 +28,7 @@ Extract this ZIP to a temporary directory, then copy all its files and folders i
 Publish:
 
 ```powershell
-git add README.md SETUP.md assets/stats.svg assets/languages.svg .github/workflows/profile-stats.yml scripts/refresh_stats.py tests/test_refresh_stats.py
+git add README.md SETUP.md assets/ .github/workflows/profile-stats.yml scripts/refresh_stats.py tests/test_refresh_stats.py
 git diff --cached --stat
 git commit -m "fix: generate profile cards from GitHub API"
 git push

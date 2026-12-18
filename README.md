@@ -1,53 +1,57 @@
-# Hi, I'm Akash Kurbeti 👋
+<p align="center">
+  <img src="./assets/header.svg" width="100%" alt="Akash Kurbeti · Full-stack developer · Applied AI · Kolhapur, India" />
+</p>
 
-**Full-stack developer · Applied AI · Kolhapur, India**
+<p align="center">
+  <a href="https://akashkurbeti.vercel.app/"><img src="./assets/links/portfolio.svg" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/akashkurbeti/"><img src="./assets/links/linkedin.svg" alt="LinkedIn" /></a>
+  <a href="https://leetcode.com/u/AkashLeet04/"><img src="./assets/links/leetcode.svg" alt="LeetCode" /></a>
+  <a href="mailto:akashkurbeti@gmail.com"><img src="./assets/links/email.svg" alt="Email Akash" /></a>
+</p>
 
-I build tools that help people check what an AI model tells them. In RoadSight, that means reviewing a pothole photo on a map. In Vaani AI, it means jumping from a meeting note to the exact moment someone said it.
+### I build AI tools that let people check the evidence.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-24292f?style=for-the-badge&logo=vercel&logoColor=white)](https://akashkurbeti.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/akashkurbeti/)
-[![LeetCode](https://img.shields.io/badge/LeetCode-292929?style=for-the-badge&logo=leetcode&logoColor=FFA116)](https://leetcode.com/u/AkashLeet04/)
-[![Email](https://img.shields.io/badge/Email-B83D30?style=for-the-badge&logo=gmail&logoColor=white)](mailto:akashkurbeti@gmail.com)
+A driver reports a pothole. A team agrees on a deadline. A model flags a suspicious image. In each case, I want people to be able to **see the photo, hear the conversation or inspect the prediction**.
 
-## Selected projects
+## Featured projects
 
-### 🛣️ [RoadSight](https://github.com/AkashDev04?tab=repositories&q=RoadSight) · Road hazard reporting
+### <img src="./assets/road.svg" width="30" align="center" alt="" /> &nbsp;[RoadSight ↗](https://github.com/AkashDev04/RoadSight)
 
-RoadSight detects potholes, links photos to GPS coordinates and helps local authorities review reports. Drivers get warnings about hazards along their route.
+**Road hazard reporting** · RoadSight maps pothole photos using GPS so local authorities can review reports and drivers get warnings along their route.
 
-**How do you avoid repeating a warning at every GPS update?** I track which distance alerts have already played for each hazard. A small GPS fluctuation can’t trigger the same alert twice.
+> **How do you prevent repeat alerts?** I track which distance warnings have played for each hazard. If GPS drift moves a driver back across a threshold, the same warning stays silent.
 
 `React` `TypeScript` `Node.js` `PostGIS` `Redis` `YOLO`
 
-### 🎙️ [Vaani AI](https://github.com/AkashDev04?tab=repositories&q=Vaani) · Multilingual meeting notes
+### <img src="./assets/audio.svg" width="30" align="center" alt="" /> &nbsp;[Vaani AI ↗](https://github.com/AkashDev04/Vaani-AI)
 
-Vaani transcribes recordings, separates speakers and turns conversations into decisions, action items and follow-ups.
+**Multilingual meeting notes** · Vaani identifies speakers and extracts decisions and tasks from conversations in Marathi, Hindi, Kannada and English.
 
-**Where did that decision come from?** Each note links to a timestamp. Click it to hear the original conversation and check the speaker or wording.
+> **Who agreed to that deadline?** Each note links to a timestamp. Teammates can jump straight to the recording to check who said what.
 
 `React` `MongoDB` `Python` `Faster-Whisper` `pyannote` `Gemini`
 
-### 🔎 [DeepFake Forensics](https://github.com/AkashDev04?tab=repositories&q=deepfake) · Image analysis
+### <img src="./assets/scan.svg" width="30" align="center" alt="" /> &nbsp;[DeepFake Forensics ↗](https://github.com/AkashDev04/Advance-fullstack-DeepFake-Detector)
 
-The system classifies images as real, deepfake or GAN-generated and stores the model version with each analysis.
+**Image analysis** · The classifier labels images as real, deepfake or GAN-generated and records the model version with every result.
 
-**What influenced the prediction?** Grad-CAM highlights regions that influenced the model. Reviewers can compare those regions with compression artifacts. A heatmap alone can’t establish authenticity.
+> **What influenced the prediction?** Grad-CAM highlights the regions the model relied on. Reviewers can compare them with compression artifacts. The heatmap alone can’t prove authenticity.
 
 `PyTorch` `EfficientNet` `OpenCV` `FastAPI` `Express` `Docker`
 
-## Tools I use
+## Tech stack
 
 | Area | Technologies |
 | --- | --- |
-| **Languages** | <img src="https://skillicons.dev/icons?i=java,js,ts,py&amp;theme=light" height="32" alt="Languages logos" /><br/>Java · JavaScript · TypeScript · Python |
-| **Web development** | <img src="https://skillicons.dev/icons?i=react,vite,nodejs,express,fastapi&amp;theme=light" height="32" alt="Web development logos" /><br/>React · Vite · Node.js · Express · FastAPI |
-| **Data** | <img src="https://skillicons.dev/icons?i=postgres,mongodb,redis,mysql&amp;theme=light" height="32" alt="Data logos" /><br/>PostgreSQL · MongoDB · Redis · MySQL |
-| **Computer vision** | <img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv&amp;theme=light" height="32" alt="Computer vision logos" /><br/>PyTorch · TensorFlow · OpenCV |
-| **Development & delivery** | <img src="https://skillicons.dev/icons?i=git,docker,githubactions,linux&amp;theme=light" height="32" alt="Development & delivery logos" /><br/>Git · Docker · GitHub Actions · Linux |
+| **Languages** | <img src="https://skillicons.dev/icons?i=java,js,ts,py&amp;theme=light" height="36" alt="Languages logos" /><br/>Java · JavaScript · TypeScript · Python |
+| **Web development** | <img src="https://skillicons.dev/icons?i=react,vite,nodejs,express,fastapi&amp;theme=light" height="36" alt="Web development logos" /><br/>React · Vite · Node.js · Express · FastAPI |
+| **Data** | <img src="https://skillicons.dev/icons?i=mongodb,redis,mysql&amp;theme=light" height="36" alt="Data logos" /><br/>MongoDB · Redis · MySQL |
+| **Computer vision** | <img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv&amp;theme=light" height="36" alt="Computer vision logos" /><br/>PyTorch · TensorFlow · OpenCV |
+| **DevOps** | <img src="https://skillicons.dev/icons?i=git,docker,githubactions,linux&amp;theme=light" height="36" alt="DevOps logos" /><br/>Git · Docker · GitHub Actions · Linux |
 
 ## Problem solving
 
-I practice algorithms in Java. I look for ways to remove unnecessary loops and explain the trade-off between runtime and memory. [See my progress on LeetCode ↗](https://leetcode.com/u/AkashLeet04/)
+I practice algorithms in **Java**. When I replace a nested loop with a hash map, for example, I look at how much time I save and how much extra memory I need. [View my LeetCode progress ↗](https://leetcode.com/u/AkashLeet04/)
 
 ## GitHub activity
 
@@ -58,4 +62,4 @@ I practice algorithms in Java. I look for ways to remove unnecessary loops and e
 
 **Open to full-stack and applied AI roles.** [Explore my portfolio](https://akashkurbeti.vercel.app/) or [send me an email](mailto:akashkurbeti@gmail.com).
 
-<p align="center"><img src="https://komarev.com/ghpvc/?username=AkashDev04&amp;label=Profile%20views&amp;color=36715b&amp;style=flat" alt="Profile views" /></p>
+<p align="center"><img src="https://komarev.com/ghpvc/?username=AkashDev04&amp;label=Profile%20views&amp;color=13233f&amp;style=flat" alt="Profile views" /></p>

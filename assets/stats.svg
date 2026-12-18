@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="415" height="247" viewBox="0 0 520 310" role="img" aria-labelledby="title desc">
 <title id="title">GitHub overview</title>
 <desc id="desc">Public repositories: 19; Original projects: 18; Stars on projects: 0; Forks of projects: 0; Followers: 0; Pushed in 90 days: 4</desc>
-<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafaf8"/><stop offset="1" stop-color="#fafaf8"/></linearGradient></defs>
-<rect x="1" y="1" width="518" height="308" rx="17" fill="url(#panel)" stroke="#d5dad5"/>
-<rect x="24" y="25" width="4" height="24" rx="2" fill="#21654f"/>
+<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d1729"/><stop offset="1" stop-color="#192744"/></linearGradient></defs>
+<rect x="1" y="1" width="518" height="308" rx="17" fill="url(#panel)" stroke="#344865"/>
+<rect x="24" y="25" width="4" height="24" rx="2" fill="#70f6dd"/>
 <g font-family="Segoe UI, Arial, sans-serif">
-<text x="38" y="44" font-size="21" fill="#202d27" text-anchor="start" font-weight="700">GitHub overview</text>
-<text x="24" y="67" font-size="12" fill="#48594f" text-anchor="start">Public repositories and project activity</text>
-<path d="M24 80H496" stroke="#d5dad5"/>
-<rect x="24" y="92" width="228" height="57" rx="8" fill="#ffffff" stroke="#e0e5df"/>
-<text x="37" y="116" font-size="13" fill="#48594f" text-anchor="start">Public repositories</text>
-<text x="37" y="138" font-size="21" fill="#202d27" text-anchor="start" font-weight="700">19</text>
-<rect x="268" y="92" width="228" height="57" rx="8" fill="#ffffff" stroke="#e0e5df"/>
-<text x="281" y="116" font-size="13" fill="#48594f" text-anchor="start">Original projects</text>
-<text x="281" y="138" font-size="21" fill="#21654f" text-anchor="start" font-weight="700">18</text>
-<rect x="24" y="156" width="228" height="57" rx="8" fill="#ffffff" stroke="#e0e5df"/>
-<text x="37" y="180" font-size="13" fill="#48594f" text-anchor="start">Stars on projects</text>
-<text x="37" y="202" font-size="21" fill="#202d27" text-anchor="start" font-weight="700">0</text>
-<rect x="268" y="156" width="228" height="57" rx="8" fill="#ffffff" stroke="#e0e5df"/>
-<text x="281" y="180" font-size="13" fill="#48594f" text-anchor="start">Forks of projects</text>
-<text x="281" y="202" font-size="21" fill="#202d27" text-anchor="start" font-weight="700">0</text>
-<rect x="24" y="220" width="228" height="57" rx="8" fill="#ffffff" stroke="#e0e5df"/>
-<text x="37" y="244" font-size="13" fill="#48594f" text-anchor="start">Followers</text>
-<text x="37" y="266" font-size="21" fill="#202d27" text-anchor="start" font-weight="700">0</text>
-<rect x="268" y="220" width="228" height="57" rx="8" fill="#ffffff" stroke="#e0e5df"/>
-<text x="281" y="244" font-size="13" fill="#48594f" text-anchor="start">Pushed in 90 days</text>
-<text x="281" y="266" font-size="21" fill="#202d27" text-anchor="start" font-weight="700">4</text>
-<text x="24" y="298" font-size="12" fill="#48594f" text-anchor="start">Original projects exclude forks and this profile repository.</text>
+<text x="38" y="44" font-size="21" fill="#fafcff" text-anchor="start" font-weight="700">GitHub overview</text>
+<text x="24" y="67" font-size="15" fill="#c4d4eb" text-anchor="start">Public repositories and project activity</text>
+<path d="M24 80H496" stroke="#344865"/>
+<rect x="24" y="92" width="228" height="57" rx="8" fill="#172841" stroke="#304563"/>
+<text x="37" y="113" font-size="16" fill="#c4d4eb" text-anchor="start">Public repositories</text>
+<text x="37" y="140" font-size="25" fill="#fafcff" text-anchor="start" font-weight="700">19</text>
+<rect x="268" y="92" width="228" height="57" rx="8" fill="#172841" stroke="#304563"/>
+<text x="281" y="113" font-size="16" fill="#c4d4eb" text-anchor="start">Original projects</text>
+<text x="281" y="140" font-size="25" fill="#70f6dd" text-anchor="start" font-weight="700">18</text>
+<rect x="24" y="156" width="228" height="57" rx="8" fill="#172841" stroke="#304563"/>
+<text x="37" y="177" font-size="16" fill="#c4d4eb" text-anchor="start">Stars on projects</text>
+<text x="37" y="204" font-size="25" fill="#fafcff" text-anchor="start" font-weight="700">0</text>
+<rect x="268" y="156" width="228" height="57" rx="8" fill="#172841" stroke="#304563"/>
+<text x="281" y="177" font-size="16" fill="#c4d4eb" text-anchor="start">Forks of projects</text>
+<text x="281" y="204" font-size="25" fill="#fafcff" text-anchor="start" font-weight="700">0</text>
+<rect x="24" y="220" width="228" height="57" rx="8" fill="#172841" stroke="#304563"/>
+<text x="37" y="241" font-size="16" fill="#c4d4eb" text-anchor="start">Followers</text>
+<text x="37" y="268" font-size="25" fill="#fafcff" text-anchor="start" font-weight="700">0</text>
+<rect x="268" y="220" width="228" height="57" rx="8" fill="#172841" stroke="#304563"/>
+<text x="281" y="241" font-size="16" fill="#c4d4eb" text-anchor="start">Pushed in 90 days</text>
+<text x="281" y="268" font-size="25" fill="#fafcff" text-anchor="start" font-weight="700">4</text>
+<text x="24" y="298" font-size="14" fill="#c4d4eb" text-anchor="start">Original projects exclude forks and this profile repository.</text>
 </g>
 </svg>
