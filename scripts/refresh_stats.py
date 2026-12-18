@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 
 API = "https://api.github.com"
 SVG_NS = "{http://www.w3.org/2000/svg}"
-PALETTE = ["#65e6df", "#a5a9ff", "#f3bb70", "#80b7ff", "#ee92c6", "#9daec6"]
+PALETTE = ["#21654f", "#466da0", "#b77c35", "#75628e", "#b95445", "#647369"]
 W, H = 520, 310
 
 
@@ -123,20 +123,20 @@ def summarize(username: str, profile: dict, public: list[dict], as_of: datetime)
 
 def start(title: str, description: str, subtitle: str) -> list[str]:
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="415" height="247" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="desc">{escape(description)}</desc>',
-        '<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#18233b"/></linearGradient></defs>',
-        f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="17" fill="url(#panel)" stroke="#354664"/>',
-        '<rect x="24" y="25" width="4" height="24" rx="2" fill="#65e6df"/>',
+        '<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafaf8"/><stop offset="1" stop-color="#fafaf8"/></linearGradient></defs>',
+        f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="17" fill="url(#panel)" stroke="#d5dad5"/>',
+        '<rect x="24" y="25" width="4" height="24" rx="2" fill="#21654f"/>',
         '<g font-family="Segoe UI, Arial, sans-serif">',
-        label(38, 44, title, 21, "#f1f5ff", bold=True),
-        label(24, 67, subtitle, 12, "#b8c7e1"),
-        '<path d="M24 80H496" stroke="#354664"/>',
+        label(38, 44, title, 21, "#202d27", bold=True),
+        label(24, 67, subtitle, 12, "#48594f"),
+        '<path d="M24 80H496" stroke="#d5dad5"/>',
     ]
 
 
-def label(x, y, value, size=14, fill="#b8c7e1", bold=False, anchor="start"):
+def label(x, y, value, size=14, fill="#48594f", bold=False, anchor="start"):
     weight = ' font-weight="700"' if bold else ""
     return (f'<text x="{x}" y="{y}" font-size="{size}" '
             f'fill="{fill}" text-anchor="{anchor}"'
@@ -156,13 +156,13 @@ def compact(n: int) -> str:
 
 def render_stats(stats) -> str:
     e = start("GitHub overview", "; ".join(f"{name}: {value}" for name, value in stats),
-              "Public repositories • owned projects • visibility-safe")
+              "Public repositories and project activity")
     for i, (name, value) in enumerate(stats):
         x = 24 + (i % 2) * 244
         y = 92 + (i // 2) * 64
-        e.append(f'<rect x="{x}" y="{y}" width="228" height="57" rx="8" fill="#0e192b" stroke="#2b3a55"/>')
+        e.append(f'<rect x="{x}" y="{y}" width="228" height="57" rx="8" fill="#ffffff" stroke="#e0e5df"/>')
         e.append(label(x+13, y+24, name, 13))
-        e.append(label(x+13, y+46, compact(value), 21, "#65e6df" if i == 1 else "#f1f5ff", True))
+        e.append(label(x+13, y+46, compact(value), 21, "#21654f" if i == 1 else "#202d27", True))
     e.append(label(24, 298, "Original projects exclude forks and this profile repository.", 12))
     return finish(e)
 
@@ -174,24 +174,24 @@ def render_languages(counts: Counter) -> str:
     desc = "; ".join(f"{name}: {n} repositories" for name, n in ranked) or "No public original repositories with a primary language."
     e = start("Repository languages", desc, "Primary language by public project count")
     if not rows:
-        e.append(label(24, 142, "No public projects with a detected language yet.", 15, "#f1f5ff"))
+        e.append(label(24, 142, "No public projects with a detected language yet.", 15, "#202d27"))
     for i, (name, n) in enumerate(rows):
         y = 103 + i*31
         color = PALETTE[i]
         short = name if len(name) <= 21 else name[:20] + "…"
-        e.append(label(24, y, short, 13, "#f1f5ff", True))
-        e.append(label(496, y, f"{n}  •  {n/total:.0%}", 12, "#c6d2e9", anchor="end"))
-        e.append(f'<rect x="24" y="{y+6}" width="472" height="5" rx="2.5" fill="#2b3a55"/>')
+        e.append(label(24, y, short, 13, "#202d27", True))
+        e.append(label(496, y, f"{n}  •  {n/total:.0%}", 12, "#40564b", anchor="end"))
+        e.append(f'<rect x="24" y="{y+6}" width="472" height="5" rx="2.5" fill="#e0e5df"/>')
         e.append(f'<rect x="24" y="{y+6}" width="{472*n/total:.2f}" height="5" rx="2.5" fill="{color}"/>')
-    e.append(label(24, 298, "Repository count, not code volume or proficiency.", 12))
+    e.append(label(24, 298, "Each project with a detected language counts once.", 12))
     return finish(e)
 
 
 def render_pending(title, subtitle) -> str:
     e = start(title, "Awaiting the first successful statistics refresh.", subtitle)
-    e.append(label(24, 140, "Awaiting first successful refresh", 18, "#65e6df", bold=True))
+    e.append(label(24, 140, "Awaiting first successful refresh", 18, "#21654f", bold=True))
     e.append(label(24, 168, "GitHub Actions will generate real public data.", 14))
-    e.append(label(24, 298, "No sample or invented statistics.", 12))
+    e.append(label(24, 298, "Public GitHub data", 12))
     return finish(e)
 
 
