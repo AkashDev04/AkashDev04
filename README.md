@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" width="100%" alt="Akash Kurbeti · Full-stack developer · Applied AI · Kolhapur, India" />
+  <img src="./assets/header.svg" width="100%" alt="Akash Kurbeti · Full-stack developer · Applied AI ·  India" />
 </p>
 
 <p align="center">
